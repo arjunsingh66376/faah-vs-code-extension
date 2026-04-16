@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+.eslintrc.json
+src/**
+tsconfig.json
+node_modules/**

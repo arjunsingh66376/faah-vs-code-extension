@@ -1,0 +1,94 @@
+{
+  "name": "code-sound-effects",
+  "displayName": "Code Sound Effects",
+  "description": "Smart audio feedback for new errors – cheers for new ones, 'nope' for repeats.",
+  "version": "2.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Code Sound Effects",
+      "properties": {
+        "codeSoundEffects.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the extension."
+        },
+        "codeSoundEffects.triggerMode": {
+          "type": "string",
+          "enum": ["onSave", "onType"],
+          "default": "onSave",
+          "description": "When to check for new diagnostics: on save or while typing (debounced)."
+        },
+        "codeSoundEffects.cooldown": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 0,
+          "description": "Minimum time (in milliseconds) between sounds."
+        },
+        "codeSoundEffects.customSounds": {
+          "type": "object",
+          "default": {
+            "faah": "",
+            "aahh": "",
+            "nope": ""
+          },
+          "properties": {
+            "faah": {
+              "type": "string",
+              "description": "Path to custom sound for a brand new error (alternating)."
+            },
+            "aahh": {
+              "type": "string",
+              "description": "Path to custom sound for a brand new error (alternating)."
+            },
+            "nope": {
+              "type": "string",
+              "description": "Path to custom sound for repeated or seen errors."
+            }
+          }
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "codeSoundEffects.toggle",
+        "title": "Toggle Sound Effects"
+      },
+      {
+        "command": "codeSoundEffects.reloadSounds",
+        "title": "Reload Sound Configuration"
+      },
+      {
+        "command": "codeSoundEffects.testSound",
+        "title": "Test Sound Playback (faah)"
+      },
+      {
+        "command": "codeSoundEffects.resetSettings",
+        "title": "Reset to Default Settings"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "sound-play": "^1.1.0"
+  }
+}
